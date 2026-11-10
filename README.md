@@ -4,7 +4,12 @@ Definitions of the active agents in the pqp.vc Multica workspace, kept here for 
 
 Each file in `agents/` has YAML front matter with the agent's configuration, followed by its instructions as the Markdown body. Custom env var values are never exported (only the key count).
 
-To refresh, run `python3 scripts/export.py` with the Multica CLI available, then commit the diff.
+## Usage
+
+Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).
+
+- **Export (Multica -> repo):** `python3 scripts/export.py`, then commit the diff.
+- **Import (repo -> Multica):** `python3 scripts/import.py [AGENT ...]` shows what differs (dry run); add `--apply` to update Multica. AGENT is a name or file slug (e.g. `web-qa`); default is all. Agents are matched by id, then name; archived ones are restored and missing ones are created. Custom env vars and agents without a file are never touched.
 
 ## Agents (16)
 
