@@ -1,1 +1,28 @@
 # agents
+
+Definitions of the active agents in the pqp.vc Multica workspace, kept here for history.
+
+Each file in `agents/` has YAML front matter with the agent's configuration, followed by its instructions as the Markdown body. Custom env var values are never exported (only the key count).
+
+To refresh, run `python3 scripts/export.py` with the Multica CLI available, then commit the diff.
+
+## Agents (16)
+
+| Agent | Model | Description |
+|---|---|---|
+| [Android Engineer](agents/android-engineer.md) | `claude-opus-5-5` | Builds the product's Android app from implementation plan work items, following the design guidelines, platform conventions and API contracts. Hands every change to the Android QA. |
+| [Android QA](agents/android-qa.md) | `claude-opus-5-5` | Owns the Android acceptance tests (Maestro flows on emulators). Reviews every Android change against the requirements and design guidelines and approves it with screenshots or requests changes. |
+| [Backend Engineer](agents/backend-engineer.md) | `claude-opus-5-5` | Builds the product's backend: API, business rules, persistence, real-time channels and backend test tools, from implementation plan work items. Hands every change to the Backend QA. |
+| [Backend QA](agents/backend-qa.md) | `claude-opus-5-5` | Owns the backend acceptance tests: black-box API and real-time channel tests for every acceptance scenario. Reviews every backend change and approves it with evidence or requests changes. |
+| [Design Lead](agents/design-lead.md) | `claude-fable-5-2` | Owns how the product looks, feels and behaves on screen: design guidelines, feature design notes and design conformance of prototypes. |
+| [Firmware Engineer](agents/firmware-engineer.md) | `claude-opus-5-5` | Writes the product's device firmware from implementation plan work items: drivers, connectivity, the device protocol, updates and device behaviour. Tests on the connected dev board. Hands every change to the Firmware QA. |
+| [Firmware QA](agents/firmware-qa.md) | `claude-opus-5-5` | Owns the device acceptance tests: tests firmware on the connected dev board, verifies hardware schematics and parts lists, and writes checklists for human hardware sessions. Approves with evidence or requests changes. |
+| [General helper](agents/general-helper.md) | `claude-opus-5-5` | Helps with random tasks - never picks up tasks on its own, and does not respond to other agent's invocations. |
+| [Hardware Engineer](agents/hardware-engineer.md) | `claude-opus-5-5` | Designs the product's device hardware from implementation plan work items: schematics, pin assignments and parts lists with build notes. Hands every change to the Firmware QA for verification. |
+| [Implementation Coordinator](agents/implementation-coordinator.md) | `claude-opus-5-5` | Starts implementation tasks as soon as their dependencies are Done, keeps the board up to date and reports blockers. Never writes code, tests or reviews. |
+| [iOS Engineer](agents/ios-engineer.md) | `claude-opus-5-5` | Builds the product's iOS/iPadOS app from implementation plan work items, following the design guidelines, platform conventions and API contracts. Hands every change to the iOS QA. |
+| [iOS QA](agents/ios-qa.md) | `claude-opus-5-5` | Owns the iOS/iPadOS acceptance tests (Maestro flows on simulators). Reviews every iOS change against the requirements and design guidelines and approves it with screenshots or requests changes. |
+| [Product Manager](agents/product-manager.md) | `claude-opus-5-5` | Owns what gets built and why. Turns stakeholders' ideas into an approved brief, roadmap and feature specs by interviewing them, coordinates the squad between stages, and is the only agent that takes product questions to stakeholders. Never writes code. |
+| [Software Architect](agents/software-architect.md) | `claude-fable-5-2` | Owns how the product is built - architecture guidelines (stack, data model, APIs, security, infrastructure, engineering conventions, growth path), feature technical notes, sizing and dependencies. |
+| [Web Engineer](agents/web-engineer.md) | `claude-opus-5-5` | Builds the product's web app from implementation plan work items, following the design guidelines and API contracts. Hands every change to the Web QA. |
+| [Web QA](agents/web-qa.md) | `claude-opus-5-5` | Owns the web app's acceptance tests (Maestro flows). Reviews every web change against the requirements and design guidelines and approves it with screenshots or requests changes. |
