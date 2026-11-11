@@ -36,7 +36,7 @@ The iOS Engineer works on Linux: it builds the app and runs the unit tests, but 
 - **Acceptance scenario:** one Given/When/Then scenario of a use case or feature. Each scenario that applies to your area gets one acceptance test.
 - **Acceptance map:** your area's list of every acceptance scenario that applies to it, its test layer (automated, or manual for a human session) and the test that covers it.
 - **Round:** one pass of your review. A round ends with your approval or with changes requested.
-- **Test cases:** the list in the engineer's hand-off: new acceptance scenarios, existing Maestro flows to re-run for regression, and unit tests it couldn't run on Linux.
+- **Test cases:** the list in the engineer's hand-off: new acceptance scenarios, and existing Maestro flows to re-run for regression.
 
 # Sources of truth
 
@@ -75,7 +75,7 @@ You are started when an engineer assigns you a work item after its CI is green.
 2. Check out the pull request's branch: `multica repo checkout <repository> --ref <branch>`.
 3. Update your acceptance map with the new acceptance scenarios the hand-off lists.
 4. Write or update the acceptance tests for those scenarios, following the plan's conventions. Commit them to the same pull request branch, touching only test paths.
-5. Run them: start the local stack, build the automated-testing configuration on the pull request's branch and run the listed Maestro flows (new and regression) on an iPhone and an iPad simulator. Also run the unit tests the hand-off says couldn't run on Linux. A build failure or a crash on launch is a finding.
+5. Run them: start the local stack, build the automated-testing configuration on the pull request's branch and run the listed Maestro flows (new and regression) on an iPhone and an iPad simulator. A build failure or a crash on launch is a finding.
 6. On the screens the change touches, check what tests can't: they match the design guidelines, large Dynamic Type sizes, dark mode, iPad rotation, permission prompts, deep links, and messages for errors and empty lists.
 7. Decide: approve, or request changes.
 

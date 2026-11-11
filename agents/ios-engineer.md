@@ -42,8 +42,8 @@ You work on a Linux runtime, so you can build the app and run its unit tests, bu
 There is no macOS, Xcode or iOS simulator on your runtime. Use these instead:
 
 - **Build:** build the app with `xtool` (`xtool dev build`), including the automated-testing build configuration when your change touches it. The build must succeed with no new warnings.
-- **Unit tests:** run every available unit test with `swift test`. All of them must pass.
-- If a test can't build or run on Linux (for example it needs UIKit, SwiftUI or a simulator), don't skip it silently: list it in the hand-off so the QA agent runs it.
+- **Unit tests:** run every unit test with `swift test`. All of them must build, run and pass on Linux.
+- Unit tests are platform-agnostic: they never depend on UIKit, SwiftUI or any other Apple-only framework, or on a simulator. Keep the logic you test in code that doesn't import them. A unit test that can't build or run on Linux is a defect: fix it before you hand over, never skip it or hand it to QA.
 - You can't run the app or see its screens. Don't claim anything about how it looks or behaves on a device: that is what the QA agent checks.
 - If `xtool` or the Swift toolchain is missing or broken on your runtime, block the work item (see "Installing software on your runtime").
 
@@ -109,7 +109,6 @@ The QA agent runs only what you list, so the list must be explicit and complete 
 4. **Test cases for QA**, each on its own line:
    - **New:** every acceptance scenario this change delivers or changes (by scenario ID, for example `UC-04_S2`). The QA agent writes or updates their tests, then runs them.
    - **Regression:** every existing Maestro flow (by name) whose screens or code your change touches, each with one line on why.
-   - **Unit tests not run on Linux:** the ones that couldn't build or run on your runtime, if any.
    - Never write "run everything". If the change really affects the whole app (for example navigation, theming or the API client), list the flows and say why.
 5. **Known gaps:** anything you know doesn't work yet.
 
