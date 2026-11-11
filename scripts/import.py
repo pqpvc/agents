@@ -19,12 +19,16 @@ Not managed: custom env vars (never exported) and disabled_runtime_skills (no CL
 support; differences are reported but not applied). Agents that exist in Multica but
 have no file are left alone.
 
+Each file is first checked for values Multica would reject (a description over 255
+characters, unknown skills or runtime); dry runs report these as errors too.
+
 Uses the Multica CLI ($MULTICA_CLI_PATH, falling back to `multica` on PATH).
 """
 import argparse, difflib, glob, json, os, re, subprocess, sys
 
 CLI = os.environ.get("MULTICA_CLI_PATH") or "multica"
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+MAX_DESCRIPTION = 255  # Multica rejects longer agent descriptions
 
 
 def cli(*args, stdin=None):
@@ -106,6 +110,9 @@ def main():
     for path, want in defs:
         label = f"{want['name']} ({os.path.basename(path)})"
         try:
+            n = len(want.get("description") or "")
+            if n > MAX_DESCRIPTION:
+                raise ValueError(f"description is {n} characters, Multica allows at most {MAX_DESCRIPTION}")
             missing = [s["name"] for s in want["skills"] if s["name"] not in skills]
             if missing:
                 raise ValueError(f"skills not in workspace: {', '.join(missing)}")
