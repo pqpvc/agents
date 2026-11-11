@@ -1,0 +1,109 @@
+# Implementation plan: <Product name> <increment, e.g. v1>
+
+<!--
+Template guidance (delete all HTML comments in the final document):
+- Written by the Implementation Coordinator, from the approved product, design and architecture docs.
+- The coordinator runs this plan as written: every task, owner, milestone and dependency here becomes a work item. Anything not in the plan doesn't happen.
+- Agent names must be the exact Multica agent names.
+- Every value in this template is an example.
+-->
+
+| Field | Value |
+| --- | --- |
+| Status | Draft / In review / Approved |
+| Owner | Implementation Coordinator |
+| Last updated | YYYY-MM-DD |
+| Source | <!-- plan work item key and title, e.g. PQP-123 "Implementation plan" --> |
+| Inputs | [Feature index](../product/feature-index.md) · [Design guidelines](../design/design-guidelines.md) · [Architecture overview](../architecture/architecture-overview.md) · [API design](../architecture/api-design.md) · [CI/CD](../architecture/ci-cd.md) |
+
+<!-- 2–3 sentences: what this plan delivers and what it doesn't change (no product, design or architecture decisions). -->
+
+## 1. How the plan works
+
+- **One task = one pull request = one Multica work item.** Each task has an ID (`B-03`, `W-05`, …), the use cases it delivers, and the tasks it depends on.
+- **A task starts only when every task it depends on is Done.** Done means its PR is merged into `main`.
+- **Tracks.** <!-- e.g. `T` test and delivery setup, `B` backend, `W` web, `I` iOS, `A` Android, `F` firmware, `H` hardware, `X` integration and release -->
+
+## 2. Agents
+
+| Track | Engineer | QA agent | Runtime |
+| --- | --- | --- | --- |
+| Backend (`B`) | `Backend Engineer` | `Backend QA` | Any |
+| Web (`W`) | `Web Engineer` | `Web QA` | Any |
+| <!-- one row per track --> | | | |
+| All | `Implementation Coordinator`: starts tasks, tracks progress, reports blockers | | Any |
+
+## 3. Milestones
+
+Each milestone is one stage, so the board shows how many tasks of each milestone are done. Stages group tasks for tracking only: a task starts when its own dependencies are Done, not when the previous milestone is complete.
+
+| Stage | Milestone | Outcome | Tasks |
+| --- | --- | --- | --- |
+| 1 | M0 Foundations | <!-- what the stakeholder can check when it's done --> | T-01 to T-05 |
+| 2 | M1 <name> | | |
+
+## 4. Dependency diagram
+
+```mermaid
+flowchart LR
+    T01[T-01 Test harness] --> B01[B-01 First API feature]
+    B01 --> W01[W-01 First web feature]
+```
+
+## 5. Task catalog
+
+<!-- One table per track. "Delivers" lists the use cases (or requirements) the task delivers end to end on its platform. Every use case of the product docs appears at least once per platform it applies to. -->
+
+### T: Test and delivery setup
+
+| ID | Task | Delivers | Depends on | Owner | Milestone | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| T-01 | <!-- scope, specific enough to build without guessing --> | — | — | Web QA | M0 | Smoke flow screenshots |
+
+### B: Backend
+
+| ID | Task | Delivers | Depends on | Owner | Milestone | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| B-01 | | UC-0001, UC-0002 | T-01 | Backend Engineer | M1 | Acceptance test log |
+
+## 6. Task workflow and QA
+
+### Steps
+
+1. **Start.** The coordinator moves the task from Backlog to Todo, which starts its owner.
+2. **Build.** The engineer implements the task with its tests, opens a PR titled with the work item's key, and fixes CI until it's green.
+3. **Hand-off.** The engineer assigns the work item to the track's QA agent, with what changed and how to run it.
+4. **QA.** The QA agent writes the acceptance tests for the task's scenarios on the same PR, runs them, and approves or requests changes. <!-- e.g. after 3 rounds without approval, the work item is blocked -->
+5. **Approved.** The QA agent posts the evidence, moves the work item to In Review and assigns it to the stakeholder.
+6. **Merge.** The stakeholder merges the PR and moves the work item to Done; the coordinator starts every task that is now ready.
+
+**Blockers.** An agent that can't go on moves the work item to Blocked and tells the stakeholder what is blocking it and what it needs.
+
+### Evidence
+
+| Platform | Evidence the QA agent posts |
+| --- | --- |
+| Web | <!-- e.g. screenshots per acceptance scenario, light and dark theme, test report --> |
+| Backend | <!-- e.g. acceptance and contract test logs --> |
+
+## 7. Acceptance tests
+
+<!-- Tooling per platform, who owns the tests, naming and tagging, test data, what runs in CI. Every acceptance scenario has an owner; scenarios no tool can test are marked as manual checks with the task that covers them. -->
+
+## 8. Coverage matrix
+
+| Use case | Backend | Web | <!-- one column per platform --> |
+| --- | --- | --- | --- |
+| UC-0001 <name> | B-01 | W-01 | |
+
+## 9. Assumptions
+
+| ID | Assumption | Impact if wrong |
+| --- | --- | --- |
+| PLAN-ASM-01 | Each task fits in one reviewable PR. | More tasks; dependencies need updating. |
+
+## 10. Open questions
+
+| # | Question | Answer or suggested answer | Status |
+| --- | --- | --- | --- |
+| Q1 | | | Open / Decided |
