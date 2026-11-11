@@ -59,11 +59,38 @@ for a in sorted(agents, key=lambda x: x["name"].lower()):
         f.write(front + "\n" + (a["instructions"] or "").rstrip() + "\n")
     rows.append((a["name"], fn, a["model"], a["description"]))
 
+WORKFLOW = """\
+## Workflow
+
+Each step ends with a stakeholder merging its PR, which starts the next step.
+
+```mermaid
+flowchart TD
+    idea(["Idea"])
+    pm["Product Manager<br/>product specs"]
+    dl["Design Lead<br/>design guidelines and prototype"]
+    sa["Software Architect<br/>architecture, bootstrap, API, CI/CD"]
+    plan["Implementation Coordinator<br/>implementation plan"]
+    ic["Implementation Coordinator<br/>creates and starts tasks"]
+    eng["Engineers build"]
+    qa["QA reviews"]
+    merge(["Stakeholder merges"])
+
+    idea --> pm --> dl --> sa --> plan --> ic --> eng --> qa --> merge
+    qa -->|"changes requested"| eng
+    merge -->|"next tasks"| ic
+```
+
+- **Engineer and QA pairs:** Web, iOS, Android and Backend each have their own engineer and QA; Firmware and Hardware Engineers are reviewed by Firmware QA.
+- **Existing products:** new features follow the same order, with each agent running its update workflow.
+"""
+
 readme = [
     "# agents", "",
     "Definitions of the active agents in the pqp.vc Multica workspace, kept here for history.", "",
     "Each file in `agents/` has YAML front matter with the agent's configuration, followed by its "
     "instructions as the Markdown body. Custom env var values are never exported (only the key count).", "",
+    *WORKFLOW.splitlines(), "",
     "## Usage", "",
     "Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).", "",
     "- **Export (Multica -> repo):** `python3 scripts/export.py`, then commit the diff.",
