@@ -4,6 +4,94 @@ Definitions of the active agents in the pqp.vc Multica workspace, kept here for 
 
 Each file in `agents/` has YAML front matter with the agent's configuration, followed by its instructions as the Markdown body. Custom env var values are never exported (only the key count).
 
+## Workflow
+
+How a new product goes from idea to shipped code. Every PR is merged by a stakeholder, and each merge is the gate to the next step.
+
+```mermaid
+flowchart TD
+    idea(["Stakeholder: rough idea for a new product"])
+
+    subgraph PM["1 · Product Manager: new product kickoff"]
+        pm1["Question rounds, up to 10 per round,<br/>until nothing is open"]
+        pm2["Specs PR: feature index, FEAT-XXXX, UC-XXXX<br/>(final PR)"]
+        pm1 --> pm2
+    end
+
+    subgraph DL["2 · Design Lead: new product design kickoff"]
+        dl1["Stage 1: discovery questions"]
+        dl2["Stage 2: design guidelines PR"]
+        dl3["Stage 3: clickable prototype PR, mock data only<br/>(final PR)"]
+        dl1 --> dl2
+        dl2 -->|"merged"| dl3
+    end
+
+    subgraph SA["3 · Software Architect: new product architecture kickoff"]
+        sa1["Stage 1: discovery questions"]
+        sa2["Stage 2: architecture overview and tech stack"]
+        sa3["Stage 3: data model"]
+        sa4["Stage 4: repository structure"]
+        sa5["Stage 5: bootstrap and initial migrations"]
+        sa6["Stage 6: API design and spec"]
+        sa7["Stage 7: CI/CD workflows<br/>(final PR)"]
+        sa1 --> sa2
+        sa2 -->|"merged"| sa3
+        sa3 -->|"merged"| sa4
+        sa4 -->|"merged"| sa5
+        sa5 -->|"merged"| sa6
+        sa6 -->|"merged"| sa7
+    end
+
+    plan["Implementation plan: roster, milestones,<br/>task catalog, task workflow<br/>⚠️ no agent owns writing it yet"]
+
+    subgraph IC["4 · Implementation Coordinator"]
+        ic1["Plan check"]
+        icb["Parent Blocked:<br/>stakeholder fixes the plan"]
+        ic2["Preview: team work items and task table"]
+        ic3["Create team work items and tasks in Backlog,<br/>plus a Done wakeup per task"]
+        ic4["Start every ready task:<br/>Backlog → Todo"]
+        ic1 -->|"something missing"| icb
+        icb --> ic1
+        ic1 --> ic2
+        ic2 -->|"stakeholder approves"| ic3
+        ic3 --> ic4
+    end
+
+    subgraph TASK["5 · Each task: engineer and QA"]
+        en1["Engineer: implement with tests, open PR"]
+        ci{"CI"}
+        qa1["QA: acceptance tests,<br/>design and regression checks"]
+        rev["In Review, assigned to the stakeholder"]
+        tdone["Stakeholder merges and sets Done"]
+        en1 --> ci
+        ci -->|"red: fix"| en1
+        ci -->|"green: hand-off"| qa1
+        qa1 -->|"changes requested"| en1
+        qa1 -->|"approved"| rev
+        rev --> tdone
+    end
+
+    final(["All tasks Done:<br/>final summary, parent → In Review"])
+
+    idea --> pm1
+    pm2 -->|"merged: Done"| dl1
+    dl3 -->|"merged: Done"| sa1
+    sa7 -->|"merged: Done"| plan
+    plan --> ic1
+    ic4 --> en1
+    tdone -->|"wakeup"| ic4
+    tdone -->|"last task"| final
+
+    classDef gap fill:#fff4ce,stroke:#d4a106,color:#000
+    class plan gap
+```
+
+- **Design and architecture order:** the Architect works from approved product *and* design docs, so design usually goes first. Both only need the PM's specs merged, so they can also run in parallel.
+- **PR links:** only the final PR of a workflow carries the work item's key, because merging it marks the work item Done. Intermediate PRs (design Stage 2, architecture Stages 2 to 6) are linked to their own `Stage N` sub-issues.
+- **Engineer and QA pairs:** Web Engineer → Web QA, iOS Engineer → iOS QA, Android Engineer → Android QA, Backend Engineer → Backend QA, Firmware Engineer and Hardware Engineer → Firmware QA.
+- **Blocked:** any agent that is stuck sets its work item to Blocked and mentions the stakeholder. Product questions always go through the Product Manager.
+- **Existing products:** a new feature follows the same order. Each agent runs its update workflow (PM: product improvement; Design Lead: feature design; Architect: architecture update), usually with a single PR.
+
 ## Usage
 
 Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).
