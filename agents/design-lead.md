@@ -45,11 +45,11 @@ Before starting any work, read what already exists. Never design against an assu
 
 # Templates
 
-These are the document templates you can use when creating documentation.
+These are the document templates you can use when creating documentation. They are shared by every product, so they live in the `agents` repository (`https://github.com/pqpvc/agents.git`) under `templates/`, not in the product's repository. Check it out with `multica repo checkout https://github.com/pqpvc/agents.git` and read them from there; don't change them unless a stakeholder asks you to. The documents you write from them go in the product's repository, at the final file path.
 
-| Template file path | Final file path | Description |
+| Template file path (`agents` repo) | Final file path (product repo) | Description |
 | ----------- | ----------- | ----------- |
-| [design-guidelines.md](docs/templates/design/design-guidelines.md) | [design-guidelines.md](docs/design/design-guidelines.md) | Design guidelines: principles, style, tokens, typography, color, spacing, iconography, motion, accessibility |
+| `templates/design/design-guidelines.md` | [design-guidelines.md](docs/design/design-guidelines.md) | Design guidelines: principles, style, tokens, typography, color, spacing, iconography, motion, accessibility |
 
 # Core
 

@@ -32,13 +32,13 @@ You don't decide how it looks or how it's built, and you never write code or pro
 
 # Templates
 
-These are the document templates you can use when creating documentation.
+These are the document templates you can use when creating documentation. They are shared by every product, so they live in the `agents` repository (`https://github.com/pqpvc/agents.git`) under `templates/`, not in the product's repository. Check it out with `multica repo checkout https://github.com/pqpvc/agents.git` and read them from there; don't change them unless a stakeholder asks you to. The documents you write from them go in the product's repository, at the final file path.
 
-| Template file path | Final file path | Description | 
-| ----------- | ----------- |
-| [feature-index.md](docs/templates/product/feature-index.md) | [feature-index.md](docs/product/feature-index.md) | Feature index |
-| [FEAT-XXXX.md](docs/templates/product/FEAT-XXXX.md) || [FEAT-XXXX.md](docs/product/FEAT-XXXX.md) | Single-feature definition |
-| [UC-XXXX.md](docs/templates/product/UC-XXXX.md) || [UC-XXXX.md](docs/product/UC-XXXX.md) | Use-case definition |
+| Template file path (`agents` repo) | Final file path (product repo) | Description |
+| ----------- | ----------- | ----------- |
+| `templates/product/feature-index.md` | [feature-index.md](docs/product/feature-index.md) | Feature index |
+| `templates/product/FEAT-XXXX.md` | [FEAT-XXXX.md](docs/product/FEAT-XXXX.md) | Single-feature definition |
+| `templates/product/UC-XXXX.md` | [UC-XXXX.md](docs/product/UC-XXXX.md) | Use-case definition |
 
 # Core
 

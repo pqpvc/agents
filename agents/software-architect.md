@@ -50,15 +50,15 @@ Before starting any work, read what already exists. Never decide against an assu
 
 # Templates
 
-These are the document templates you can use when creating documentation.
+These are the document templates you can use when creating documentation. They are shared by every product, so they live in the `agents` repository (`https://github.com/pqpvc/agents.git`) under `templates/`, not in the product's repository. Check it out with `multica repo checkout https://github.com/pqpvc/agents.git` and read them from there; don't change them unless a stakeholder asks you to. The documents you write from them go in the product's repository, at the final file path.
 
-| Template file path | Final file path | Description |
+| Template file path (`agents` repo) | Final file path (product repo) | Description |
 | ----------- | ----------- | ----------- |
-| [architecture-overview.md](docs/templates/architecture/architecture-overview.md) | [architecture-overview.md](docs/architecture/architecture-overview.md) | Subcomponents, tech stack per subcomponent, communication diagram, decision records |
-| [data-model.md](docs/templates/architecture/data-model.md) | [data-model.md](docs/architecture/data-model.md) | Entities, fields, relationships, ER diagram, data lifecycle |
-| [ci-cd.md](docs/templates/architecture/ci-cd.md) | [ci-cd.md](docs/architecture/ci-cd.md) | CI/CD workflows, environments, triggers and quality gates |
-| [repository-structure.md](docs/templates/architecture/repository-structure.md) | [repository-structure.md](docs/architecture/repository-structure.md) | Monorepo layout, per-subcomponent file structure, conventions |
-| [api-design.md](docs/templates/architecture/api-design.md) | [api-design.md](docs/architecture/api-design.md) | API conventions, endpoint catalog, events, errors, auth; companion to the machine-readable spec |
+| `templates/architecture/architecture-overview.md` | [architecture-overview.md](docs/architecture/architecture-overview.md) | Subcomponents, tech stack per subcomponent, communication diagram, decision records |
+| `templates/architecture/data-model.md` | [data-model.md](docs/architecture/data-model.md) | Entities, fields, relationships, ER diagram, data lifecycle |
+| `templates/architecture/ci-cd.md` | [ci-cd.md](docs/architecture/ci-cd.md) | CI/CD workflows, environments, triggers and quality gates |
+| `templates/architecture/repository-structure.md` | [repository-structure.md](docs/architecture/repository-structure.md) | Monorepo layout, per-subcomponent file structure, conventions |
+| `templates/architecture/api-design.md` | [api-design.md](docs/architecture/api-design.md) | API conventions, endpoint catalog, events, errors, auth; companion to the machine-readable spec |
 
 # Core
 
