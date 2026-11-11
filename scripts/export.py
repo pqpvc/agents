@@ -70,7 +70,7 @@ flowchart TD
     pm["Product Manager<br/>product specs"]
     dl["Design Lead<br/>design guidelines and prototype"]
     sa["Software Architect<br/>architecture, bootstrap, API, CI/CD"]
-    plan["Implementation plan<br/>(no owner yet)"]
+    plan["Implementation Coordinator<br/>implementation plan"]
     ic["Implementation Coordinator<br/>creates and starts tasks"]
     eng["Engineers build"]
     qa["QA reviews"]
