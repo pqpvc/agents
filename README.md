@@ -33,7 +33,7 @@ flowchart TD
 Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).
 
 - **Export (Multica -> repo):** `python3 scripts/export.py`, then commit the diff.
-- **Import (repo -> Multica):** `python3 scripts/import.py [AGENT ...]` shows what differs (dry run); add `--apply` to update Multica. AGENT is a name or file slug (e.g. `web-qa`); default is all. Agents are matched by id, then name; archived ones are restored and missing ones are created. Custom env vars and agents without a file are never touched.
+- **Import (repo -> Multica):** `python3 scripts/import.py [AGENT ...]` shows what differs (dry run); add `--apply` to update Multica. AGENT is a name or file slug (e.g. `web-qa`); default is all. Agents are matched by id, then name; archived ones are restored and missing ones are created. Custom env vars and agents without a file are never touched. Descriptions longer than 255 characters (Multica's limit) are reported as errors, in dry runs too.
 
 ## Automatic sync (GitHub Actions)
 
