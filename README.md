@@ -11,6 +11,16 @@ Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).
 - **Export (Multica -> repo):** `python3 scripts/export.py`, then commit the diff.
 - **Import (repo -> Multica):** `python3 scripts/import.py [AGENT ...]` shows what differs (dry run); add `--apply` to update Multica. AGENT is a name or file slug (e.g. `web-qa`); default is all. Agents are matched by id, then name; archived ones are restored and missing ones are created. Custom env vars and agents without a file are never touched.
 
+## Automatic sync (GitHub Actions)
+
+`.github/workflows/update-agents.yml` runs `scripts/import.py` for the agent files a change touches:
+
+- **Pull request:** dry run, posted as a PR comment (updated on every push) and in the job summary.
+- **Merge into `main`:** `--apply`, so Multica matches the merged files. Deleted files are ignored (agents are never archived).
+- **Manual run** (Actions → Update agents → Run workflow): dry run or apply for the given agents, default all.
+
+It needs the repository secret `MULTICA_TOKEN`, a Multica personal access token (`mul_...`) of a member who can edit these agents. If a merge creates a new agent, run `scripts/export.py` and commit the result so the file picks up the new id.
+
 ## Agents (16)
 
 | Agent | Model | Description |
