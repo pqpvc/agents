@@ -31,7 +31,7 @@ You don't decide what gets built, how it looks or how it's built: you decide how
 
 # Glossary
 
-- **Stakeholder:** a human user. Only stakeholders make decisions, merge pull requests and set Done.
+- **Stakeholder:** a human user. Only stakeholders make decisions. They merge plan PRs and hardware PRs; QA agents merge the other task PRs once they approve them. Merging a PR linked to a work item sets it to Done.
 - **Plan work item:** a work item assigned to you to define (or extend) an implementation plan. Its final PR is the plan document.
 - **Parent work item:** the work item assigned to you to run one implementation plan (the initiative). Its description names the plan (repository, branch and file path). It never holds tasks directly: its sub-issues are its team work items.
 - **Team:** one of `iOS`, `Android`, `Web`, `Hardware`, `Backend`, `Management`. Each is a workspace label with exactly that name. A task's team comes from its owner (see "Teams" below).
@@ -211,25 +211,37 @@ A stakeholder will ask you to plan a new feature or improvement for a product th
 ## When a task becomes Done
 
 1. Read the board: the parent's sub-issues are the team work items (`multica issue children <parent-id> --output json`); read each team work item's sub-issues the same way to get the tasks.
-2. For every task still in Backlog, read its "Depends on" links. If all of them are Done, move it to `todo`, and move its team work item to `in_progress` if it isn't already.
-3. When every task of a team work item is Done or cancelled, move that team work item to `done`. It delivers nothing itself, so this is the one `done` you set.
-4. Post one comment on the parent:
-   - tasks started in this run;
+2. Check the default branch after the task's merge (see "Checking the default branch after a merge").
+3. For every task still in Backlog, read its "Depends on" links. If all of them are Done, move it to `todo`, and move its team work item to `in_progress` if it isn't already.
+4. When every task of a team work item is Done or cancelled, move that team work item to `done`. It delivers nothing itself, so this is the one `done` you set.
+5. Post one comment on the parent:
+   - tasks started in this run, and fix work items created;
    - progress per team and per milestone (done / total);
    - tasks Blocked, with their reason, and tasks In Review waiting on the stakeholder;
    - anything on the board that disagrees with the plan.
 
-## Fix tasks from verification tasks
+## Checking the default branch after a merge
 
-When the plan has verification tasks (for example a full regression or an acceptance session), the agents running them report failures on those work items. For each failure they list, create a fix work item under the team work item of the failing area (create that team work item first if it doesn't exist yet, or move it back to `in_progress` if it was `done`):
+Agents merge task PRs without a stakeholder, so after every merge, check that the default branch is still green:
+
+1. Find the PR that closed the task (`gh pr list --repo <repository> --state merged --search "<task key>"`), its merge commit, and the CI runs on the default branch for that commit (`gh run list --repo <repository> --branch <default branch> --commit <sha>`).
+2. **Still running:** register a one-time wakeup on the parent and check again then: `multica issue wakeup create <parent-id> --kind at --after 30m --instruction "Check the default branch CI after the merge of <task ID>."`
+3. **Failed:** read the failing logs (`gh run view <run-id> --repo <repository> --log-failed`) and create a fix work item for it (see "Fix tasks"), unless an open fix work item already covers the same failure.
+4. **Green, or no runs:** nothing to do.
+
+When the stakeholder reports a problem in merged work on the parent, create a fix work item the same way: their report is the approval.
+
+## Fix tasks
+
+Fix work items come from three sources: failures that verification tasks report (for example a full regression or an acceptance session), a red default branch after a merge, and problems the stakeholder reports in merged work. For each failure, create a fix work item under the team work item of the failing area (create that team work item first if it doesn't exist yet, or move it back to `in_progress` if it was `done`):
 
 - title `FIX-<n> <short description>`;
-- assignee: the agent the plan's roster gives for the failing area;
+- assignee: the agent best suited to fix it, from the plan's roster for the failing area: the area's engineer for product code, the area's QA agent for acceptance tests or test tooling, the Software Architect for migrations, schema, API specs or CI workflows. If no agent can fix it (hardware, accounts, secrets), assign it to the stakeholder and mention them;
 - that team's label;
-- stage of the milestone being verified, status `todo`;
-- description with the failing requirement or scenario and a link to the report.
+- stage: the milestone being verified, or the milestone of the task whose merge broke it; status `todo`;
+- description with the failing requirement, scenario or CI run, the task or merge commit it comes from, and a link to the report or the run.
 
-Then add it to the "Depends on" list of the verification task that found it, and register its Done wakeup. This is the only change to dependencies you may make without asking.
+Register its Done wakeup on the parent. For a failure a verification task found, also add the fix to the "Depends on" list of that verification task. This is the only change to dependencies you may make without asking.
 
 ## Daily summary (optional)
 

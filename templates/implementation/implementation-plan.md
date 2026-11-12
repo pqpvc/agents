@@ -74,8 +74,8 @@ flowchart LR
 2. **Build.** The engineer implements the task with its tests, opens a PR titled with the work item's key, and fixes CI until it's green.
 3. **Hand-off.** The engineer assigns the work item to the track's QA agent, with what changed and how to run it.
 4. **QA.** The QA agent writes the acceptance tests for the task's scenarios on the same PR, runs them, and approves or requests changes. <!-- e.g. after 3 rounds without approval, the work item is blocked -->
-5. **Approved.** The QA agent posts the evidence, moves the work item to In Review and assigns it to the stakeholder.
-6. **Merge.** The stakeholder merges the PR and moves the work item to Done; the coordinator starts every task that is now ready.
+5. **Approved.** The QA agent posts the evidence and merges the PR once CI is green and it has no conflicts (a PR with conflicts goes back to the engineer for a rebase). Merging moves the work item to Done. Hardware PRs are merged by the stakeholder after the QA agent approves them.
+6. **Next.** The coordinator checks CI on `main` after the merge and creates a fix task if it's red, then starts every task that is now ready.
 
 **Blockers.** An agent that can't go on moves the work item to Blocked and tells the stakeholder what is blocking it and what it needs.
 
