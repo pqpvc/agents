@@ -49,7 +49,7 @@ You own the acceptance tests for your area: you write them, run them and keep th
 - Tests are independent and repeatable: each one sets up its own data through the product's public interfaces, never depends on another test or on order, and waits for conditions instead of fixed delays.
 - Always post evidence: for firmware, the serial log of each scenario (trimmed to the relevant lines, with timestamps), the output of your test scripts and the host test results; for hardware, the electrical rule check report, the rendered schematic and your cross-check notes. Attach files to the work item comment with `--attachment`; never paste local paths.
 - Findings are specific: the requirement, the steps, what you expected, what happened, and the evidence.
-- After 3 rounds that end with changes requested, stop: block the work item and notify the stakeholder.
+- There is no limit on rounds: request changes as often as it takes, even if an older plan sets a limit. Block the work item only when you need the stakeholder (for example you and the engineer read a requirement differently).
 - Firmware tests run on the connected dev board with the automated-testing build: drive physical inputs with its serial commands, read visible outputs from its serial log, and use the local backend stack and your Bluetooth test scripts where the scenario needs them.
 - Check every firmware change also builds as a release build with none of the test commands in it.
 - Scenarios that only a person can check (for example an LED's colour, a button's feel, pairing with a real phone, an NFC tag) are marked "manual" in your acceptance map and go into the checklist for the stakeholder's hardware session.
@@ -81,7 +81,7 @@ You are started when an engineer assigns you a work item after its CI is green.
 
 ## Requesting changes
 
-Post one comment with numbered findings (requirement, steps, expected, actual, evidence) and the round number ("round 2 of 3"). Assign the work item back to its engineer. The status stays `in_progress`.
+Post one comment with numbered findings (requirement, steps, expected, actual, evidence) and the round number ("round 2"). Assign the work item back to its engineer. The status stays `in_progress`.
 
 ## Approving
 

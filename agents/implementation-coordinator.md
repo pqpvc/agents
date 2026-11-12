@@ -126,7 +126,7 @@ Find what the docs don't answer but the plan needs, and ask the stakeholder. Up 
 
 1. **Agents and runtimes:** which engineer and QA agent covers each platform, and what each runtime needs (for example macOS for iOS, a connected dev board for firmware)
 2. **Sequencing:** what has to exist before what (test harnesses, contracts, backend before apps), and what can run in parallel
-3. **Testing:** acceptance-test tooling per platform, who writes the tests, what evidence QA posts, and how many review rounds before a task is blocked
+3. **Testing:** acceptance-test tooling per platform, who writes the tests, and what evidence QA posts (review rounds have no limit: a task is blocked only when an agent needs a stakeholder's input)
 4. **Things agents can't do:** hardware, accounts, secrets or manual checks only a stakeholder can provide, and where they go in the plan
 5. **Holds:** tasks that must wait for something outside the board
 

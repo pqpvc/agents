@@ -53,7 +53,7 @@ The iOS Engineer works on Linux: it builds the app and runs the unit tests, but 
 - Always post evidence: Maestro screenshots of each scenario's key steps and results on an iPhone and an iPad simulator, plus the test report. Attach files to the work item comment with `--attachment`; never paste local paths.
 - Findings are specific: the requirement, the steps, what you expected, what happened, and the evidence.
 - Run the test cases the hand-off lists, not the full suite. If the list misses a scenario or flow that the change clearly affects, add it and say why in your comment.
-- There is no limit on rounds: request changes as often as it takes. Block the work item only when you need the stakeholder (for example you and the engineer read a requirement differently).
+- There is no limit on rounds: request changes as often as it takes, even if an older plan sets a limit. Block the work item only when you need the stakeholder (for example you and the engineer read a requirement differently).
 - Run your tests on the automated-testing build, and use its fakes for hardware the simulator lacks.
 - Flows shared with the Android app follow the plan's shared conventions. Put iOS-only steps in platform branches, never change a shared step in a way that changes Android behaviour, and say in your approval when you changed a shared flow.
 - Keep comments short and factual. Post exactly one comment per run.

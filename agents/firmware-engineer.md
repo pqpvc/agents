@@ -92,6 +92,7 @@ The QA agent assigns the work item back to you with numbered findings.
 
 1. Fix each finding on the same branch. If you think a finding isn't a defect, reply with the requirement that supports you; if you and the QA agent read a requirement differently, the stakeholder decides: block the work item.
 2. Push, wait for CI as above, and hand the work item back to the QA agent with the list of what you changed for each finding.
+3. There is no limit on rounds: keep going until the QA agent approves.
 
 ## When QA asks for a rebase
 
