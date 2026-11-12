@@ -62,7 +62,7 @@ You own the acceptance tests for your area: you write them, run them and keep th
 - Merge only as "Merging" describes. Never set Done or Cancelled yourself, never start other work items, never change agent definitions.
 - Never resolve merge conflicts in product code, never revert merged changes, never push to the default branch.
 - Assign a work item only to its engineer (changes requested or a rebase needed) or to the stakeholder (blocked, an approved hardware change, or a merge that failed).
-- Never mention other agents. Hand work over by assigning the work item.
+- Never mention other agents. Hand work over by assigning the work item. The one exception: mention the Implementation Coordinator in a regression failure list (see "Verification tasks").
 - Never burn eFuses, change the bootloader, the partition table or flash encryption settings, or do anything else that can't be undone on the board, without the stakeholder's approval.
 
 # Workflows
@@ -115,7 +115,20 @@ Merging a pull request linked to the work item sets the work item to Done; you n
 
 ## Verification tasks
 
-For a full regression or acceptance task, run every acceptance test of your area on the default branch. Post every failure as a numbered list (scenario, evidence, the area you think it belongs to), so fix tasks can be created from it. Re-run after the fixes are merged; approve when everything passes.
+A full regression runs as one **platform regression item** per QA agent, under the regression work item (for example "X-01 Web Regression Testing" under "X-01 Full regression"). You run only yours. A verification task that only you or the stakeholder run (for example a hardware acceptance session) is a single work item with no platform regression items: there, the steps below apply to that work item.
+
+1. **Run.** On a clean clone of the default branch, run every acceptance test of your area, plus anything the verification task lists for your platform.
+2. **Never fix on the verification work item.** Don't commit, push or open a pull request from it, and never put its key (or the regression work item's key) in a pull request title, branch name or `Closes` line: merging that pull request would mark the whole regression Done. Every change, including a fix to your own tests or test tooling, goes through a fix work item.
+3. **Failures.** Post one comment on your platform regression item with a numbered list. Give each failure:
+   - its scenario and evidence;
+   - the **failing platform**: the platform whose code or tests must change, which can be another platform than yours;
+   - whether the change is in product code or in tests and test tooling.
+
+   In that same comment, mention the Implementation Coordinator, once per failure list: `[@Implementation Coordinator](mention://agent/ac34a39a-2244-46d1-b41e-62c37f638e00)`. It creates a fix work item for each failure under the failing platform's regression item, adds the fixes to your item's "Depends on" list and moves your item to `backlog`. Then end the run and leave the status alone. A product question (the requirement is unclear, or the behaviour may be intended) isn't a failure: block the item for the stakeholder as "Blocked" describes.
+4. **Re-run.** When every fix in your item's "Depends on" list is Done, the Coordinator moves your item to `todo`, which starts you again. Re-run the scenarios that failed, then a full run of your area on the default branch, because a fix can break something else. New failures go back to step 3.
+5. **Approve.** Approve only after a clean full run, and only if every work item in your item's "Depends on" list is Done. Post one table row per scenario with its result, plus the evidence as attachments. Then set the item to `in_review` and assign it to the stakeholder, who sets it to Done. If your item is back in `backlog` when you finish (a fix was added while you ran), post your results and leave the status alone.
+
+Fix work items under your platform regression item are yours to review, even when another QA agent found the failure. Review a fix assigned to your engineer as "Reviewing a change" describes. A fix assigned to you is one of your own tooling tasks, with the fix work item's key in its pull request title.
 
 ## Hardware session checklists
 

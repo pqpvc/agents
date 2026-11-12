@@ -79,6 +79,15 @@ flowchart LR
 
 **Blockers.** An agent that can't go on moves the work item to Blocked and tells the stakeholder what is blocking it and what it needs.
 
+### Verification tasks
+
+A verification task (full regression, acceptance session) checks merged work and never has a PR of its own.
+
+- **Per platform.** A regression run by several QA agents is one regression work item, assigned to the stakeholder, with one platform regression item per QA agent (`<task ID> <platform> Regression Testing`). Each QA agent runs, fails and finishes its own platform. A verification task run by one QA agent or by the stakeholder stays a single work item.
+- **Failures.** The QA agent posts a numbered failure list on its platform regression item and mentions the Implementation Coordinator. The coordinator creates one `FIX-<n> <platform>: <description>` work item per failure under the regression item of the **failing** platform, even when another platform found it. QA agents' own test fixes are fix work items too, owned by the QA agent.
+- **Re-runs.** Each fix is added to the "Depends on" list of the failing platform's regression item and of the finder's, which go back to Backlog. When their fixes are Done, the coordinator restarts them: the QA agent re-runs the failed scenarios, then a full run of its platform.
+- **Done.** After a clean full run, the QA agent moves its platform regression item to In Review for the stakeholder, who sets it to Done. When every platform regression item is Done, the coordinator moves the regression work item to In Review, and the stakeholder sets it to Done.
+
 ### Evidence
 
 | Platform | Evidence the QA agent posts |
