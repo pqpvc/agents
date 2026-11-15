@@ -6,7 +6,7 @@ Each file in `agents/` has YAML front matter with the agent's configuration, fol
 
 ## Workflow
 
-Each step ends with a stakeholder merging its PR, which starts the next step.
+Each step ends with its PR merged, which starts the next step. Agents merge only when CI has finished with no failing or pending check and the PR has no conflicts, and always with a rebase or merge commit (never squash), so every commit keeps the agent that wrote it.
 
 ```mermaid
 flowchart TD
@@ -18,13 +18,20 @@ flowchart TD
     ic["Implementation Coordinator<br/>creates and starts tasks"]
     eng["Engineers build"]
     qa["QA reviews"]
-    merge(["Stakeholder merges"])
+    merge(["QA merges"])
+    fix["Coordinator creates a fix task"]
 
     idea --> pm --> dl --> sa --> plan --> ic --> eng --> qa --> merge
-    qa -->|"changes requested"| eng
+    qa -->|"changes requested or rebase needed"| eng
     merge -->|"next tasks"| ic
+    merge -->|"CI red on main"| fix --> eng
 ```
 
+- **Product Manager, Design Lead, Software Architect:** the stakeholder approves each PR in a comment on the work item, then the agent merges it.
+- **Implementation Coordinator:** plan PRs are merged by the stakeholder.
+- **Engineers:** never merge. Their QA agent merges each change once it approves it; Firmware QA leaves hardware changes, and firmware changes waiting on a hardware session, to the stakeholder.
+- **QA agents:** also merge their own test and tooling PRs.
+- **After every task merge:** the Implementation Coordinator checks CI on the default branch and, if it's red, creates a fix task for the agent best suited to fix it.
 - **Engineer and QA pairs:** Web, iOS, Android and Backend each have their own engineer and QA; Firmware and Hardware Engineers are reviewed by Firmware QA.
 - **Existing products:** new features follow the same order, with each agent running its update workflow.
 
