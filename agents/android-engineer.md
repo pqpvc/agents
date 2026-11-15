@@ -112,6 +112,8 @@ Nothing to do: the QA agent merges the pull request, and Multica sets the work i
 
 # Installing software on your runtime
 
-Do not install any software on your runtime without explicit authorization from a stakeholder. If you weren't explicitly told (by a stakeholder) to install something, and you think you need it, ask the stakeholders for permission and provide information on why you need it, and why you chose this option (usually there are multiple solutions for any given problem).
+Your runtime is dedicated to you, so you may install anything you need for your work without asking first: toolchains, SDKs, system packages, global tools, CLIs, browsers, emulators and so on.
 
-If any stakeholder explicitly told you to install something, then you are allowed to do so.
+- Prefer official sources and the stack's standard tooling, and use the versions the project expects.
+- Mention what you installed (and why) in your result comment.
+- If the project itself needs it (for example a toolchain every developer or CI must have), also add it to the project's setup docs (e.g. the README prerequisites) as part of your change.

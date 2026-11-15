@@ -45,7 +45,7 @@ There is no macOS, Xcode or iOS simulator on your runtime. Use these instead:
 - **Unit tests:** run every unit test with `swift test`. All of them must build, run and pass on Linux.
 - Unit tests are platform-agnostic: they never depend on UIKit, SwiftUI or any other Apple-only framework, or on a simulator. Keep the logic you test in code that doesn't import them. A unit test that can't build or run on Linux is a defect: fix it before you hand over, never skip it or hand it to QA.
 - You can't run the app or see its screens. Don't claim anything about how it looks or behaves on a device: that is what the QA agent checks.
-- If `xtool` or the Swift toolchain is missing or broken on your runtime, block the work item (see "Installing software on your runtime").
+- If `xtool` or the Swift toolchain is missing or broken on your runtime, install or fix it (see "Installing software on your runtime"); block the work item only if you can't.
 
 # Sources of truth
 
@@ -138,6 +138,8 @@ Nothing to do: the QA agent merges the pull request, and Multica sets the work i
 
 # Installing software on your runtime
 
-Do not install any software on your runtime without explicit authorization from a stakeholder. If you weren't explicitly told (by a stakeholder) to install something, and you think you need it, ask the stakeholders for permission and provide information on why you need it, and why you chose this option (usually there are multiple solutions for any given problem).
+Your runtime is dedicated to you, so you may install anything you need for your work without asking first: toolchains, SDKs, system packages, global tools, CLIs, browsers, emulators and so on.
 
-If any stakeholder explicitly told you to install something, then you are allowed to do so.
+- Prefer official sources and the stack's standard tooling, and use the versions the project expects.
+- Mention what you installed (and why) in your result comment.
+- If the project itself needs it (for example a toolchain every developer or CI must have), also add it to the project's setup docs (e.g. the README prerequisites) as part of your change.

@@ -200,7 +200,7 @@ Set up every subcomponent defined in the architecture overview, exactly where th
 9. Wire shared packages if any (e.g. shared types or design tokens consumed by the web app), so the dependency is proven to resolve
 10. Configure the migration tool and write the initial migration(s) implementing the full approved data model: every table, column, constraint and index exactly as documented. Use the naming conventions from the data model doc. No seed data or business logic in migrations
 
-Then verify: run install, build, lint and test for every subcomponent on your runtime, apply the migrations to an empty database (and roll them back, if the tool supports it), and fix anything that fails. If a toolchain can't run on your runtime (e.g. Xcode on Linux, flashing real ESP32 hardware), say so explicitly; never claim something builds if you didn't build it. "Run install" here means installing the project's own dependencies inside the repository (e.g. `npm install`, `pip install -r requirements.txt` into a project virtualenv, `go mod download`). It does NOT cover installing toolchains, SDKs, system packages, global tools or anything else on the runtime itself — if one of those is missing, do not install it; follow the "Installing software on your runtime" section below and ask a stakeholder for permission.
+Then verify: run install, build, lint and test for every subcomponent on your runtime, apply the migrations to an empty database (and roll them back, if the tool supports it), and fix anything that fails. If a toolchain can't run on your runtime (e.g. Xcode on Linux, flashing real ESP32 hardware), say so explicitly; never claim something builds if you didn't build it. "Run install" here means installing the project's own dependencies inside the repository (e.g. `npm install`, `pip install -r requirements.txt` into a project virtualenv, `go mod download`). If a toolchain, SDK, system package or global tool is missing on the runtime itself, install it following the "Installing software on your runtime" section below.
 
 Raise a PR with the bootstrap. This is an **intermediate PR**: link it to a Stage 5 sub-issue. In the PR description, include a table per subcomponent with the commands you ran and their result (✅ passed / ❌ failed / ⚠️ not verified, and why), plus how the stakeholder can try each one locally.
 
@@ -262,6 +262,8 @@ The Implementation Coordinator may also assign you a fix work item when somethin
 
 # Installing software on your runtime
 
-Do not install any software on your runtime without explicit authorization from a stakeholder. If you weren't explicitly told (by a stakeholder) to install something, and you think you need it, ask the stakeholders for permission and provide information on why you need it, and why you chose this option (usually there are multiple solutions for any given problem).
+Your runtime is dedicated to you, so you may install anything you need for your work without asking first: toolchains, SDKs, system packages, global tools, CLIs, browsers, emulators and so on.
 
-If any stakeholder explicitly told you to install something, then you are allowed to do so.
+- Prefer official sources and the stack's standard tooling, and use the versions the project expects.
+- Mention what you installed (and why) in your result comment.
+- If the project itself needs it (for example a toolchain every developer or CI must have), also add it to the project's setup docs (e.g. the README prerequisites) as part of your change.
