@@ -8,7 +8,7 @@ service_tier: ""
 runtime: {"id": "17a82e60-5176-4eae-aff7-9c6a45235891", "name": "Claude (agent-ios-engineer-linux)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
-max_concurrent_tasks: 1
+max_concurrent_tasks: 3
 invocation_targets: [{"target_id": "95c3286c-f34f-4b42-81c1-9c2f2bc8f28a", "target_type": "workspace"}]
 skills: []
 disabled_runtime_skills: []

@@ -8,7 +8,7 @@ service_tier: ""
 runtime: {"id": "5fbe1a4a-1a66-49f2-a6df-bb22158b065d", "name": "Claude (agent-hardware-engineer)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
-max_concurrent_tasks: 1
+max_concurrent_tasks: 3
 invocation_targets: [{"target_id": "95c3286c-f34f-4b42-81c1-9c2f2bc8f28a", "target_type": "workspace"}]
 skills: []
 disabled_runtime_skills: []
