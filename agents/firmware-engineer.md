@@ -5,10 +5,10 @@ description: "Writes the product's device firmware from implementation plan work
 model: "claude-opus-5-5"
 thinking_level: "high"
 service_tier: ""
-runtime: {"id": "c56278c2-fdbb-4fa0-b61e-b7ee656fe107", "name": "Claude (fedora)", "provider": "claude", "mode": "local", "bound": true}
+runtime: {"id": "605f71a4-a57c-497d-bc5d-b42ab778356e", "name": "Claude (agent-firmware-engineer)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
-max_concurrent_tasks: 1
+max_concurrent_tasks: 3
 invocation_targets: [{"target_id": "95c3286c-f34f-4b42-81c1-9c2f2bc8f28a", "target_type": "workspace"}]
 skills: []
 disabled_runtime_skills: []
