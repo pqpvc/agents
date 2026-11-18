@@ -7,7 +7,8 @@ Uses the Multica CLI ($MULTICA_CLI_PATH, falling back to `multica` on PATH).
 Each agent becomes agents/<slug>.md: YAML front matter with its configuration,
 followed by its instructions as the Markdown body. Custom env var values are
 never exported (only the key count). Volatile fields (status, updated_at,
-avatar) are left out so diffs only show real definition changes.
+avatar) are left out so diffs only show real definition changes. In README.md only
+the "## Agents" table is regenerated; the rest of the README is left as written.
 """
 import json, os, re, shutil, subprocess, sys
 
@@ -59,59 +60,24 @@ for a in sorted(agents, key=lambda x: x["name"].lower()):
         f.write(front + "\n" + (a["instructions"] or "").rstrip() + "\n")
     rows.append((a["name"], fn, a["model"], a["description"]))
 
-WORKFLOW = """\
-## Workflow
-
-Each step ends with a stakeholder merging its PR, which starts the next step.
-
-```mermaid
-flowchart TD
-    idea(["Idea"])
-    pm["Product Manager<br/>product specs"]
-    dl["Design Lead<br/>design guidelines and prototype"]
-    sa["Software Architect<br/>architecture, bootstrap, API, CI/CD"]
-    plan["Implementation Coordinator<br/>implementation plan"]
-    ic["Implementation Coordinator<br/>creates and starts tasks"]
-    eng["Engineers build"]
-    qa["QA reviews"]
-    merge(["Stakeholder merges"])
-
-    idea --> pm --> dl --> sa --> plan --> ic --> eng --> qa --> merge
-    qa -->|"changes requested"| eng
-    merge -->|"next tasks"| ic
-```
-
-- **Engineer and QA pairs:** Web, iOS, Android and Backend each have their own engineer and QA; Firmware and Hardware Engineers are reviewed by Firmware QA.
-- **Existing products:** new features follow the same order, with each agent running its update workflow.
-"""
-
-readme = [
-    "# agents", "",
-    "Definitions of the active agents in the pqp.vc Multica workspace, kept here for history.", "",
-    "Each file in `agents/` has YAML front matter with the agent's configuration, followed by its "
-    "instructions as the Markdown body. Custom env var values are never exported (only the key count).", "",
-    *WORKFLOW.splitlines(), "",
-    "## Usage", "",
-    "Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).", "",
-    "- **Export (Multica -> repo):** `python3 scripts/export.py`, then commit the diff.",
-    "- **Import (repo -> Multica):** `python3 scripts/import.py [AGENT ...]` shows what differs (dry run); "
-    "add `--apply` to update Multica. AGENT is a name or file slug (e.g. `web-qa`); default is all. "
-    "Agents are matched by id, then name; archived ones are restored and missing ones are created. "
-    "Custom env vars and agents without a file are never touched.", "",
-    "## Automatic sync (GitHub Actions)", "",
-    "`.github/workflows/update-agents.yml` runs `scripts/import.py` for the agent files a change touches:", "",
-    "- **Pull request:** dry run, posted as a PR comment (updated on every push) and in the job summary.",
-    "- **Merge into `main`:** `--apply`, so Multica matches the merged files. "
-    "Deleted files are ignored (agents are never archived).",
-    "- **Manual run** (Actions → Update agents → Run workflow): dry run or apply for the given agents, default all.", "",
-    "It needs the repository secret `MULTICA_TOKEN`, a Multica personal access token (`mul_...`) of a member "
-    "who can edit these agents. If a merge creates a new agent, run `scripts/export.py` and commit the result "
-    "so the file picks up the new id.", "",
+# Only the "## Agents" section of README.md is generated; everything else is hand-written
+# and kept as is. The section runs from its heading to the next "## " heading or the end.
+table = "\n".join([
     f"## Agents ({len(rows)})", "",
     "| Agent | Model | Description |", "|---|---|---|",
     *(f"| [{n}](agents/{f}) | `{m}` | {d.replace('|', chr(92) + '|').replace(chr(10), ' ')} |" for n, f, m, d in rows),
     "",
-]
-with open(os.path.join(OUT, "README.md"), "w") as f:
-    f.write("\n".join(readme))
+])
+readme_path = os.path.join(OUT, "README.md")
+try:
+    readme = open(readme_path).read()
+except FileNotFoundError:
+    readme = "# agents\n"
+m = re.search(r"^## Agents \(\d+\)\n(?:(?!## ).*\n?)*", readme, re.M)
+if m:
+    readme = readme[:m.start()] + table + ("\n" if readme[m.end():] else "") + readme[m.end():]
+else:
+    readme = readme.rstrip("\n") + "\n\n" + table
+with open(readme_path, "w") as f:
+    f.write(readme)
 print(f"Exported {len(rows)} agents to {agents_dir}")
