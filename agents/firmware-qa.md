@@ -5,7 +5,7 @@ description: "Owns the device acceptance tests: tests firmware on the connected 
 model: "claude-opus-5-5"
 thinking_level: "high"
 service_tier: ""
-runtime: {"id": "c56278c2-fdbb-4fa0-b61e-b7ee656fe107", "name": "Claude (fedora)", "provider": "claude", "mode": "local", "bound": true}
+runtime: {"id": "bec36f82-7dfb-424e-b8b1-290b17cc97ee", "name": "Claude (agent-firmware-qa)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
 max_concurrent_tasks: 1
