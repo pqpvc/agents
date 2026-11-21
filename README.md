@@ -30,7 +30,7 @@ flowchart TD
 ```
 
 - **Product Manager, Design Lead, Software Architect, Platform Engineer:** the stakeholder approves each PR in a comment on the work item, then the agent merges it.
-- **Software Architect and Platform Engineer:** the Architect (`claude-fable-5-2`) decides and documents; the Platform Engineer (`claude-opus-5-5`) builds what the docs say (bootstrap, migrations, code generation, CI/CD and deployment files) and blocks on any gap instead of deciding. The Architect hands work over in a sub-issue assigned to the Platform Engineer and waits for it with a gate wakeup; CI/CD tasks and CI fixes come to the Platform Engineer from the Implementation Coordinator.
+- **Software Architect and Platform Engineer:** the Software Architect decides and documents; the Platform Engineer builds what the docs say (bootstrap, migrations, code generation, CI/CD and deployment files) and blocks on any gap instead of deciding. The Architect hands work over in a sub-issue assigned to the Platform Engineer and waits for it with a gate wakeup; CI/CD tasks and CI fixes come to the Platform Engineer from the Implementation Coordinator.
 - **Infrastructure (`pqpvc/infra-*`):** assign one-off changes to existing services (a DNS entry, a Traefik setting) to the Platform Engineer. New services, hosts or environments go to the Software Architect, who designs them and hands off the build.
 - **Implementation Coordinator:** plan PRs are merged by the stakeholder.
 - **Engineers:** never merge. Their QA agent merges each change once it approves it; Firmware QA leaves hardware changes, and firmware changes waiting on a hardware session, to the stakeholder.
