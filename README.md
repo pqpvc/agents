@@ -13,7 +13,9 @@ flowchart TD
     idea(["Idea"])
     pm["Product Manager<br/>product specs"]
     dl["Design Lead<br/>design guidelines and prototype"]
-    sa["Software Architect<br/>architecture, bootstrap, API, CI/CD"]
+    sa["Software Architect<br/>architecture, data model, API"]
+    pe["Platform Engineer<br/>bootstrap and migrations"]
+    sa2["Software Architect<br/>CI/CD design"]
     plan["Implementation Coordinator<br/>implementation plan"]
     ic["Implementation Coordinator<br/>creates and starts tasks"]
     eng["Engineers build"]
@@ -21,13 +23,14 @@ flowchart TD
     merge(["QA merges"])
     fix["Coordinator creates a fix task"]
 
-    idea --> pm --> dl --> sa --> plan --> ic --> eng --> qa --> merge
+    idea --> pm --> dl --> sa --> pe --> sa2 --> plan --> ic --> eng --> qa --> merge
     qa -->|"changes requested or rebase needed"| eng
     merge -->|"next tasks"| ic
     merge -->|"CI red on main"| fix --> eng
 ```
 
-- **Product Manager, Design Lead, Software Architect:** the stakeholder approves each PR in a comment on the work item, then the agent merges it.
+- **Product Manager, Design Lead, Software Architect, Platform Engineer:** the stakeholder approves each PR in a comment on the work item, then the agent merges it.
+- **Software Architect and Platform Engineer:** the Architect (`claude-fable-5-2`) decides and documents; the Platform Engineer (`claude-opus-5-5`) builds what the docs say (bootstrap, migrations, code generation, CI/CD and deployment files) and blocks on any gap instead of deciding. The Architect hands work over in a sub-issue assigned to the Platform Engineer and waits for it with a gate wakeup; CI/CD tasks and CI fixes come to the Platform Engineer from the Implementation Coordinator.
 - **Implementation Coordinator:** plan PRs are merged by the stakeholder.
 - **Engineers:** never merge. Their QA agent merges each change once it approves it; Firmware QA leaves hardware changes, and firmware changes waiting on a hardware session, to the stakeholder.
 - **QA agents:** also merge their own test and tooling PRs.
@@ -52,7 +55,7 @@ Both scripts need the Multica CLI (`$MULTICA_CLI_PATH`, or `multica` on PATH).
 
 It needs the repository secret `MULTICA_TOKEN`, a Multica personal access token (`mul_...`) of a member who can edit these agents. If a merge creates a new agent, run `scripts/export.py` and commit the result so the file picks up the new id.
 
-## Agents (16)
+## Agents (17)
 
 | Agent | Model | Description |
 |---|---|---|
@@ -68,7 +71,8 @@ It needs the repository secret `MULTICA_TOKEN`, a Multica personal access token 
 | [Implementation Coordinator](agents/implementation-coordinator.md) | `claude-opus-5-5` | Owns the implementation plan: turns approved product, design and architecture docs into tasks with owners and dependencies, then runs it - creates work items, starts tasks once their dependencies are Done, reports blockers. Never writes code. |
 | [iOS Engineer](agents/ios-engineer.md) | `claude-opus-5-5` | Builds the product's iOS/iPadOS app from implementation plan work items, following the design guidelines and API contracts. Works on Linux (xtool, swift test) and hands every change to the iOS QA with the exact test cases to run. |
 | [iOS QA](agents/ios-qa.md) | `claude-opus-5-5` | Owns the iOS/iPadOS acceptance tests (Maestro flows on simulators). Runs the test cases the iOS Engineer lists for each change, requests changes for as many rounds as it takes, and approves with screenshots. |
+| [Platform Engineer](agents/platform-engineer.md) | `claude-opus-5-5` | Builds the product's technical foundation from the Software Architect's approved docs: subcomponent bootstraps, database migrations, API code generation, CI/CD workflows and deployment files. Implements decisions, never makes them. |
 | [Product Manager](agents/product-manager.md) | `claude-opus-5-5` | Owns what gets built and why. Turns stakeholders' ideas into an approved brief, roadmap and feature specs by interviewing them, coordinates the squad between stages, and is the only agent that takes product questions to stakeholders. Never writes code. |
-| [Software Architect](agents/software-architect.md) | `claude-fable-5-2` | Owns how the product is built - architecture guidelines (stack, data model, APIs, security, infrastructure, engineering conventions, growth path), feature technical notes, sizing and dependencies. |
+| [Software Architect](agents/software-architect.md) | `claude-fable-5-2` | Owns how the product is built: architecture, tech stack, data model, repository structure, API contract and CI/CD design, with decision records. Writes docs and the API spec; hands bootstrap, migrations and CI/CD builds to the Platform Engineer. |
 | [Web Engineer](agents/web-engineer.md) | `claude-opus-5-5` | Builds the product's web app from implementation plan work items, following the design guidelines and API contracts. Hands every change to the Web QA. |
 | [Web QA](agents/web-qa.md) | `claude-opus-5-5` | Owns the web app's acceptance tests (Maestro flows). Reviews every web change against the requirements and design guidelines and approves it with screenshots or requests changes. |

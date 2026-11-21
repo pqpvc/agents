@@ -8,7 +8,7 @@ Agents check this repository out (`multica repo checkout https://github.com/pqpv
 |---|---|---|
 | `product/` | Product Manager | `feature-index.md`, `FEAT-XXXX.md`, `UC-XXXX.md` |
 | `design/` | Design Lead | `design-guidelines.md` |
-| `architecture/` | Software Architect | `architecture-overview.md`, `data-model.md`, `ci-cd.md`, `repository-structure.md`, `api-design.md` |
+| `architecture/` | Software Architect (the Platform Engineer records as-built facts) | `architecture-overview.md`, `data-model.md`, `ci-cd.md`, `repository-structure.md`, `api-design.md` |
 | `implementation/` | Implementation Coordinator | `implementation-plan.md` |
 
 Changing a template only affects documents written after the change; existing product documents are not updated automatically.

@@ -118,9 +118,9 @@ erDiagram
 
 ## Migrations and seed data
 
-<!-- The schema and every migration are owned by the Software Architect. Implementation agents and engineers use the existing tables and never change the schema. -->
+<!-- The Software Architect designs the schema in this document; the Platform Engineer implements it with migrations, exactly as documented. Implementation agents and engineers use the existing tables and never change the schema. -->
 
-- **Owner:** Software Architect
+- **Owner:** Software Architect (design, this document) · Platform Engineer (migrations)
 - **Migration tool:** <!-- e.g. SQLx migrations, Prisma Migrate -->
 - **Location:** <!-- e.g. apps/api/migrations -->
 - **Naming:** <!-- e.g. `YYYYMMDDHHMMSS_short_description.sql` -->
@@ -130,7 +130,7 @@ erDiagram
 | --------- | ----------- | -------------- |
 | `0001_initial` | Initial schema | Kickoff |
 
-- **How to request a schema change:** flag it on your work item; a stakeholder assigns an architecture update to the Software Architect.
+- **How to request a schema change:** flag it on your work item; a stakeholder assigns an architecture update to the Software Architect, who updates this document and hands the migrations to the Platform Engineer.
 - **Seed data:** <!-- what local and preview environments get seeded with -->
 
 ## Assumptions
