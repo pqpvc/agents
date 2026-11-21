@@ -15,7 +15,7 @@ disabled_runtime_skills: []
 custom_args: []
 runtime_config: {}
 mcp_config: null
-custom_env_key_count: 0
+custom_env_key_count: 1
 conversation_starters: []
 created_at: "2026-10-07T12:59:49Z"
 ---

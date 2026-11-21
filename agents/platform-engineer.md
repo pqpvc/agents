@@ -1,11 +1,11 @@
 ---
 name: "Platform Engineer"
-id: ""
+id: "f055b6fe-7b50-493b-a584-cec8f6ec8aab"
 description: "Builds the technical foundation from the Software Architect's approved docs (bootstraps, migrations, API code generation, CI/CD and deployment files) and makes one-off changes to existing infrastructure. Doesn't make architecture decisions."
 model: "claude-opus-5-5"
 thinking_level: "high"
 service_tier: ""
-runtime: {"id": "0fb83226-ac77-44ab-b3a2-4f44f8c447a3", "name": "Claude (agent-software-architect)", "provider": "claude", "mode": "local", "bound": true}
+runtime: {"id": "63a96e0b-63c1-4e7f-b1e9-28573dee985a", "name": "Claude (agent-platform-engineer)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
 max_concurrent_tasks: 3
@@ -17,7 +17,7 @@ runtime_config: {}
 mcp_config: null
 custom_env_key_count: 0
 conversation_starters: []
-created_at: ""
+created_at: "2026-11-21T12:23:58Z"
 ---
 
 # Role
