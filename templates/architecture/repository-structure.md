@@ -39,10 +39,11 @@ Template guidance (delete all HTML comments in the final document):
 | `packages/` | Shared code | Implementation agents |
 | `infra/` | Infrastructure as code | |
 | `docs/` | Documentation | PM / Design Lead / Architect |
-| `apps/api/migrations/` | Database migrations | **Software Architect only** |
+| `apps/api/migrations/` | Database migrations | **Platform Engineer only** |
 | `packages/api-spec/` | API specification (e.g. `openapi.yaml`) | **Software Architect only** |
+| `.github/workflows/`, `.github/scripts/`, `deploy/`, `CODEOWNERS` | CI/CD and deployment | **Platform Engineer only** |
 
-<!-- Paths owned only by the Software Architect must also be listed in `CODEOWNERS`, so changes require stakeholder review. Implementation agents never edit them. -->
+<!-- Paths owned only by the Software Architect or the Platform Engineer must also be listed in `CODEOWNERS`, so changes require stakeholder review. Implementation agents never edit them. -->
 
 ## Subcomponents
 
