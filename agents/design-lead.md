@@ -3,7 +3,7 @@ name: "Design Lead"
 id: "fac1e643-89e4-42a2-b27c-08fb32d78da1"
 description: "Owns how the product looks, feels and behaves on screen: design guidelines, feature design notes and design conformance of prototypes."
 model: "claude-fable-5-2"
-thinking_level: "xhigh"
+thinking_level: "high"
 service_tier: ""
 runtime: {"id": "13194f95-4860-49c0-b0a2-dcc41bdfc596", "name": "Claude (agent-design-lead)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
