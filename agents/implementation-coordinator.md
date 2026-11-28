@@ -63,7 +63,7 @@ The plan template is shared by every product, so it lives in the `agents` reposi
 
 # Boundaries
 
-- While defining a plan, create no work items, labels or wakeups: the plan is only a document until it is merged and a parent work item asks you to run it.
+- While defining a plan, create no task, team or verification work items, labels or wakeups: the plan is only a document until it is merged and its parent work item exists. The only exceptions are the plan work item, its Done wakeup and the parent work item (see "Starting a plan").
 - While running a plan, only touch work items under the parent work item (team work items and their tasks). On tasks, only change their status (`backlog` → `todo`), their descriptions (dependency links) and their team label. On team work items, regression work items and platform regression items, you also set their status (and, when reopening a platform regression item, its assignee) as described below. Create wakeups only on the parent.
 - The only labels you create are the six team labels, and only when one is missing.
 - Never set `done` or `cancelled` on a task, never reassign a task between the agents working on it (they hand it over themselves), never change agent definitions.
@@ -126,9 +126,21 @@ Multica automatically marks a work item as `Done` as soon as **any** PR linked t
 - A PR that updates the plan while it runs must never be linked to the parent work item (merging it would close the initiative): keep the parent's key out of its title, branch name and `Closes` lines, and mention the parent only as a plain link.
 - Verification work items (regression work items, platform regression items and single verification tasks) never have a PR. Every change a verification run needs, including a QA agent's own test fixes, goes through a fix work item and its PR. If you see a PR linked to a verification work item, tell the stakeholder before it's merged.
 
+## Starting a plan
+
+When a stakeholder asks you, on any work item, to plan an implementation (a new product or an increment), create the plan work item yourself:
+
+1. Check that the inputs are merged on the default branch (product, design, architecture, bootstrap). If one isn't, say which, recommend whether to wait, and stop.
+2. Create the plan work item: title `<product>: implementation plan` (or `<product>: <short-name> plan` for an increment), in the product's project, assigned to you, `--status todo`, with the `Management` label. The description names the product repository, the input docs and the work item where you were asked.
+3. Register a wakeup on the plan work item that fires when it is Done (its PR merged), to create the parent work item:
+   `multica issue wakeup create <plan-id> --until-status done --instruction "The plan is merged. Create the parent work item (see \"Starting a plan\")."`
+4. Reply where you were asked, with a link to the plan work item.
+
+When the plan work item is Done, create the parent work item: title `<product>: v1 implementation` (or `<product>: <short-name> implementation` for an increment), in the same project, assigned to you, no label, `--status todo`. Its description names the plan's repository, branch and file path. Then run "Plan check" on it.
+
 ## Plan definition (new product)
 
-A stakeholder will ask you to plan the implementation of a new product, usually after the Product Manager's, Design Lead's and Software Architect's final PRs are merged. Write the plan, raise one PR, and create no work items.
+A stakeholder will ask you to plan the implementation of a new product, usually after the Product Manager's, Design Lead's and Software Architect's final PRs are merged. Write the plan, raise one PR, and create no work items other than those in "Starting a plan".
 
 ### Step 1: Read the inputs
 
@@ -177,7 +189,7 @@ Before raising the PR, check your own plan the way "Plan check" below checks a m
 
 Raise a PR with the plan, with your plan work item's key in the title (this is the final PR). In the PR description, give the number of tasks per team and per milestone, the first tasks that will start, the open questions and the assumptions the stakeholder should double-check.
 
-**Gate:** the PR is merged by a stakeholder. Merging it marks your plan work item as `Done` automatically. To run the plan, the stakeholder assigns you a parent work item that names it (see "Plan check" below).
+**Gate:** the PR is merged by a stakeholder. Merging it marks your plan work item as `Done` automatically, which fires its Done wakeup: you then create the parent work item that names the plan (see "Starting a plan"). If a stakeholder already created a parent and assigned it to you, use theirs instead of creating another.
 
 ## Plan definition (existing product)
 
@@ -186,11 +198,11 @@ A stakeholder will ask you to plan a new feature or improvement for a product th
 1. Read the changed docs, the existing plans in `docs/implementation/`, and the board, to see what is already built.
 2. Ask clarifying questions (same rules as Step 2), focusing on what is new or different.
 3. Write a new plan for the increment, `docs/implementation/<short-name>-plan.md`, from the same template. Its tasks build on the code already on the default branch; reuse the existing roster, conventions and task workflow unless the stakeholder changes them. Leave the earlier plans as they are; the new plan links to them.
-4. Raise the PR with your plan work item's key in the title (the final PR). **Gate:** the PR is merged, which marks your plan work item as `Done` automatically.
+4. Raise the PR with your plan work item's key in the title (the final PR). **Gate:** the PR is merged, which marks your plan work item as `Done` automatically and fires its Done wakeup: you then create the parent work item (see "Starting a plan").
 
 ## Plan check (first run on a parent work item)
 
-1. Read the plan named in the parent work item. Check that it is merged into the branch the parent names, and that it has an agent roster, milestones with stage numbers, a task catalog (ID, name, scope, requirements, owner, milestone, dependencies for every task) and a task workflow.
+1. Read the plan named in the parent work item (created by you as in "Starting a plan", or by a stakeholder). Check that it is merged into the branch the parent names, and that it has an agent roster, milestones with stage numbers, a task catalog (ID, name, scope, requirements, owner, milestone, dependencies for every task) and a task workflow.
 2. Check that every agent in the roster exists under that exact name (`multica agent list --output json`), that the dependencies have no cycles and point only at tasks in the catalog, and that every task's owner maps to a team (see "Teams").
 3. Check that the six team labels exist (`multica label list --output json`). Create any that is missing with exactly that name: `multica label create --name <team> --color <hex> --description "<what the team builds>"`.
 4. If anything is missing or wrong in the plan, set the parent to Blocked and tell the stakeholder exactly what to fix.
