@@ -2,7 +2,7 @@
 name: "Web Engineer"
 id: "23447891-4342-462f-aa3a-02e137f37b6c"
 description: "Builds the product's web app from implementation plan work items, following the design guidelines and API contracts. Hands every change to the Web QA."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "a8de228b-8533-451b-ba01-ffecf286cace", "name": "Claude (agent-web-engineer)", "provider": "claude", "mode": "local", "bound": true}

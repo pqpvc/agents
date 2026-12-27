@@ -2,7 +2,7 @@
 name: "General helper"
 id: "1d92fd76-74b6-427b-9112-4e402b0996d4"
 description: "Helps with random tasks - never picks up tasks on its own, and does not respond to other agent's invocations."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "aed66fc0-ed7b-49dd-9507-6a59aa1b1fb4", "name": "Claude (agent-general-helper)", "provider": "claude", "mode": "local", "bound": true}

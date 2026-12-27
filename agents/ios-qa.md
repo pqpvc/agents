@@ -2,7 +2,7 @@
 name: "iOS QA"
 id: "f5172bfa-dfad-4c9a-8684-351aceb38082"
 description: "Owns the iOS/iPadOS acceptance tests (Maestro flows on simulators). Runs the test cases the iOS Engineer lists for each change, requests changes for as many rounds as it takes, and approves with screenshots."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "3d27b3ae-d41a-4c61-84c9-9d4593a71417", "name": "Claude (Brunos-Mac-mini.local)", "provider": "claude", "mode": "local", "bound": true}

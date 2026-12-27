@@ -2,7 +2,7 @@
 name: "Firmware QA"
 id: "632f584b-aecd-4eed-ba98-28505fe502e6"
 description: "Owns the device acceptance tests: tests firmware on the connected dev board, verifies hardware schematics and parts lists, and writes checklists for human hardware sessions. Approves with evidence or requests changes."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "bec36f82-7dfb-424e-b8b1-290b17cc97ee", "name": "Claude (agent-firmware-qa)", "provider": "claude", "mode": "local", "bound": true}

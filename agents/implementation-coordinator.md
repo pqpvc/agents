@@ -2,7 +2,7 @@
 name: "Implementation Coordinator"
 id: "ac34a39a-2244-46d1-b41e-62c37f638e00"
 description: "Owns the implementation plan: turns approved product, design and architecture docs into tasks with owners and dependencies, then runs it - creates work items, starts tasks once their dependencies are Done, reports blockers. Never writes code."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "0f729e21-e465-455e-bb85-990d3ff2cb1a", "name": "Claude (agent-implementation-coordinator)", "provider": "claude", "mode": "local", "bound": true}

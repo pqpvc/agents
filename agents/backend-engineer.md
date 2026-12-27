@@ -2,7 +2,7 @@
 name: "Backend Engineer"
 id: "44bb836e-49e7-4066-b086-4b62615cc033"
 description: "Builds the product's backend: API, business rules, persistence, real-time channels and backend test tools, from implementation plan work items. Hands every change to the Backend QA."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "f279955a-b2a0-496d-9382-3cd1b10a2436", "name": "Claude (agent-backend-engineer)", "provider": "claude", "mode": "local", "bound": true}

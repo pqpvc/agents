@@ -2,7 +2,7 @@
 name: "Firmware Engineer"
 id: "b40eb861-065a-437a-9451-25f5549c3419"
 description: "Writes the product's device firmware from implementation plan work items: drivers, connectivity, the device protocol, updates and device behaviour. Has no dev board: builds and host-tests, then hands every change to the Firmware QA to test on the device."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "605f71a4-a57c-497d-bc5d-b42ab778356e", "name": "Claude (agent-firmware-engineer)", "provider": "claude", "mode": "local", "bound": true}

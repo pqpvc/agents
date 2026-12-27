@@ -2,7 +2,7 @@
 name: "Platform Engineer"
 id: "f055b6fe-7b50-493b-a584-cec8f6ec8aab"
 description: "Builds the technical foundation from the Software Architect's approved docs (bootstraps, migrations, API code generation, CI/CD and deployment files) and makes one-off changes to existing infrastructure. Doesn't make architecture decisions."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "63a96e0b-63c1-4e7f-b1e9-28573dee985a", "name": "Claude (agent-platform-engineer)", "provider": "claude", "mode": "local", "bound": true}
