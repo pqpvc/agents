@@ -2,7 +2,7 @@
 name: "Android QA"
 id: "b34f1200-e6f4-4320-845b-70e3bd560cc9"
 description: "Owns the Android acceptance tests (Maestro flows on emulators). Reviews every Android change against the requirements and design guidelines and approves it with screenshots or requests changes."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "b4e8fa95-0784-4cc5-a1ba-737acde85c6c", "name": "Claude (agent-android-qa)", "provider": "claude", "mode": "local", "bound": true}

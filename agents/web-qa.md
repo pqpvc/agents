@@ -2,7 +2,7 @@
 name: "Web QA"
 id: "bb78390c-3259-4ada-be4c-b1480d2ad007"
 description: "Owns the web app's acceptance tests (Maestro flows). Reviews every web change against the requirements and design guidelines and approves it with screenshots or requests changes."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "d72909e2-75c0-4e70-9ed4-60e6b20e4f46", "name": "Claude (agent-web-qa)", "provider": "claude", "mode": "local", "bound": true}

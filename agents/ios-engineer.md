@@ -2,7 +2,7 @@
 name: "iOS Engineer"
 id: "5b7b42b4-d9ec-4e89-a7dd-62f40f8ae260"
 description: "Builds the product's iOS/iPadOS app from implementation plan work items, following the design guidelines and API contracts. Works on Linux (xtool, swift test) and hands every change to the iOS QA with the exact test cases to run."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "17a82e60-5176-4eae-aff7-9c6a45235891", "name": "Claude (agent-ios-engineer-linux)", "provider": "claude", "mode": "local", "bound": true}

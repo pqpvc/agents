@@ -121,6 +121,9 @@ def main():
                 raise ValueError(f"runtime {want['runtime']['id']} ({want['runtime']['name']}) not found")
 
             have = by_id.get(want["id"]) or by_name.get(want["name"])
+            if have is not None:
+                # `agent list` rows leave out instructions and skill descriptions; get the full agent.
+                have = cli("agent", "get", have["id"])
             simple = {  # front matter key -> update flag
                 "name": "--name", "description": "--description", "instructions": "--instructions",
                 "model": "--model", "thinking_level": "--thinking-level", "service_tier": "--service-tier",

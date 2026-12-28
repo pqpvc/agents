@@ -2,7 +2,7 @@
 name: "Hardware Engineer"
 id: "acd75b3d-5217-43e1-ad1a-55f50797d5c6"
 description: "Designs the product's device hardware from implementation plan work items: schematics, pin assignments and parts lists with build notes. Hands every change to the Firmware QA for verification."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "5fbe1a4a-1a66-49f2-a6df-bb22158b065d", "name": "Claude (agent-hardware-engineer)", "provider": "claude", "mode": "local", "bound": true}

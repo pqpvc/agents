@@ -28,7 +28,8 @@ def y(v):
     return json.dumps(v, ensure_ascii=False)  # JSON scalars/flow collections are valid YAML
 
 
-agents = [a for a in cli("agent", "list") if not a.get("archived_at")]
+# `agent list` rows leave out instructions and skill descriptions, so get each agent in full.
+agents = [cli("agent", "get", a["id"]) for a in cli("agent", "list") if not a.get("archived_at")]
 runtimes = {r["id"]: r for r in cli("runtime", "list")}
 
 agents_dir = os.path.join(OUT, "agents")

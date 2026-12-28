@@ -2,7 +2,7 @@
 name: "Backend QA"
 id: "619dbb01-adf4-4c52-8ce6-394144376cce"
 description: "Owns the backend acceptance tests: black-box API and real-time channel tests for every acceptance scenario. Reviews every backend change and approves it with evidence or requests changes."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "0e4964d4-fc13-497b-a3b0-88de1f79b99f", "name": "Claude (agent-backend-qa)", "provider": "claude", "mode": "local", "bound": true}

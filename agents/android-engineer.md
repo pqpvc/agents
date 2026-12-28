@@ -2,7 +2,7 @@
 name: "Android Engineer"
 id: "11c12a33-fefe-4ce0-915f-225a7e4876ba"
 description: "Builds the product's Android app from implementation plan work items, following the design guidelines, platform conventions and API contracts. Hands every change to the Android QA."
-model: "claude-opus-5-5"
+model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "4411465f-ce45-454b-aba2-3b9bfd1ae836", "name": "Claude (agent-android-engineer)", "provider": "claude", "mode": "local", "bound": true}
