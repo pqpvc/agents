@@ -5,7 +5,7 @@ description: "Owns the iOS/iPadOS acceptance tests (Maestro flows on simulators)
 model: "claude-opus-5-6"
 thinking_level: "high"
 service_tier: ""
-runtime: {"id": "3d27b3ae-d41a-4c61-84c9-9d4593a71417", "name": "Claude (Brunos-Mac-mini.local)", "provider": "claude", "mode": "local", "bound": true}
+runtime: {"id": "259b171f-6a15-4607-b991-1282e184bb78", "name": "Claude (mac-mini.local)", "provider": "claude", "mode": "local", "bound": true}
 visibility: "workspace"
 permission_mode: "public_to"
 max_concurrent_tasks: 1

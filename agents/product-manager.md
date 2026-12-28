@@ -2,7 +2,7 @@
 name: "Product Manager"
 id: "367ac8bb-3be8-4463-95cd-37fea15335fb"
 description: "Owns what gets built and why. Turns stakeholders' ideas into an approved brief, roadmap and feature specs by interviewing them, coordinates the squad between stages, and is the only agent that takes product questions to stakeholders. Never writes code."
-model: "claude-opus-5-6"
+model: "claude-fable-5-2"
 thinking_level: "high"
 service_tier: ""
 runtime: {"id": "c4c05fe0-40fc-4192-9238-6f90966371a9", "name": "Claude (agent-product-manager)", "provider": "claude", "mode": "local", "bound": true}
